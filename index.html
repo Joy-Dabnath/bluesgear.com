@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blues Gear - Hero Slider</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Oswald:wght@400;700&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /*Stiky navbar*/
+       .site-header{
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+}
+        /* ========== RESET & BASE STYLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #d3d3d3;
+            overflow-x: hidden;
+          
+        }
+
+        /* ========== TOP BAR ========== */
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #011b3b;
+            padding: 15px 40px;
+            gap: 40px;
+            height: 80px;
+        }
+
+        .logo-container {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            padding: 20px;
+
+        }
+
+        .logo {
+            height: 32px;
+            max-width: 300px;
+            width: auto;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background-color: #1a3350;
+            flex-grow: 1;
+            max-width: 900px;
+            padding: 10px 15px;
+            border-radius: 4px;
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 16px;
+            flex-grow: 1;
+            padding: 0 15px;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: #8a9bb0;
+        }
+
+        .icon {
+            width: 22px;
+            height: 22px;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        .search-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .actions-container {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-shrink: 0;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .action-btn:hover {
+            opacity: 0.7;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .main-header {
+            background-color: #011b3b;
+            width: 100%;
+
+
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: flex-start;
+            padding: 0 20px;
+            background-color: #011b3b;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links > li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 15px 12px;
+            display: block;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a:hover {
+            color: #e0e0e0;
+        }
+
+        .nav-links > li.active > a {
+            border-bottom: 2px solid #ffffff;
+            padding-bottom: 13px;
+        }
+
+        .dropdown .dropbtn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .chevron {
+            display: inline-block;
+            border-right: 1px solid white;
+            border-bottom: 1px solid white;
+            width: 6px;
+            height: 6px;
+            transform: rotate(45deg);
+            margin-bottom: 3px;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: #011b3b;
+            min-width: 260px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+            z-index: 10;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .dropdown-content a {
+            padding: 15px 20px;
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #021428;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .dropdown:hover .dropbtn {
+            border-bottom: 2px solid #ffffff;
+            padding-bottom: 13px;
+        }
+
+        /* ========== HERO SLIDER CONTAINER ========== */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+        }
+
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.6s ease-in-out;
+            height: 100%;
+        }
+
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        /* trast bar Container styling */
+.features-banner {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background-color: #f4f5f6; /* Light gray background matching the image */
+  padding: 20px 10px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  flex-wrap: wrap; /* Allows items to stack on smaller screens */
+  gap: 20px;
+}
+
+/* Individual feature block */
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Icon styling */
+.feature-icon {
+  width: 28px;
+  height: 28px;
+  color: #000;
+}
+
+/* Text container styling */
+.feature-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title styling */
+.feature-title {
+  font-weight: 700;
+  font-size: 16px;
+  color: #000;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Subtitle styling */
+.feature-subtitle {
+  font-size: 14px;
+  color: #333;
+  margin: 2px 0 0 0;
+  line-height: 1.2;
+}
+
+/* Responsive adjustment for mobile devices */
+@media (max-width: 768px) {
+  .features-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+}
+
+        /* ========== SLIDE 1 STYLES ========== */
+        .slide-1 {
+            background-image: url('img/fhero1.png');
+            background-color: #3b82f6;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: space-between;
+            padding: 60px 80px;
+        }
+
+        .slide-1 .content-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 2;
+            max-width: 600px;
+        }
+
+        .slide-1 .hero-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 5.5rem;
+            line-height: 1.05;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .slide-1 .text-white { color: #ffffff; }
+        .slide-1 .text-yellow { color: #FBBF24; }
+
+        .slide-1 .badges-container {
+            display: flex;
+            gap: 20px;
+        }
+
+        .slide-1 .badge {
+            background-color: #1a2a3a;
+            color: #ffffff;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            line-height: 1.2;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            border: 3px solid #f4f4f4;
+            outline: 4px solid #1a2a3a;
+            outline-offset: -1px;
+        }
+
+        .slide-1 .action-right {
+            display: flex;
+            align-items: flex-end;
+            z-index: 2;
+        }
+
+        /* ========== SLIDE 2 STYLES ========== */
+        .slide-2 {
+            background-image: url('img/fhero2.png');
+            background-color: #3b6b8c;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding-left: 80px;
+        }
+
+        .slide-2 .hero-content {
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 25px;
+        }
+
+        .slide-2 .hero-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 5.5rem;
+            line-height: 1;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .slide-2 .text-white { color: #ffffff; }
+        .slide-2 .text-yellow { color: #f1b92e; }
+
+        .slide-2 .hero-subtitle {
+            color: #ffffff;
+            font-size: 1.8rem;
+            line-height: 1.3;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            margin-bottom: 10px;
+        }
+
+        .slide-2 .trust-badge {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(to right, #0b2b4d, #16406e);
+            border: 2px solid #f1b92e;
+            border-radius: 4px;
+            padding: 8px 20px 8px 15px;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .slide-2 .trust-badge::after {
+            content: '';
+            position: absolute;
+            right: -14px;
+            top: -2px;
+            border-top: 28px solid transparent;
+            border-bottom: 28px solid transparent;
+            border-left: 14px solid #f1b92e;
+            z-index: 1;
+        }
+
+        .slide-2 .trust-badge::before {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 0;
+            border-top: 26px solid transparent;
+            border-bottom: 26px solid transparent;
+            border-left: 11px solid #16406e;
+            z-index: 2;
+        }
+
+        .slide-2 .shield-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+        }
+
+        .slide-2 .shield-icon svg {
+            width: 35px;
+            height: 35px;
+            filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.5));
+        }
+
+        .slide-2 .trust-text {
+            color: #ffffff;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+        }
+
+        .slide-2 .trust-text span {
+            font-size: 1.1rem;
+        }
+
+        /* ========== SLIDE 3 STYLES ========== */
+        .slide-3 {
+            background-image: url('img/fhero3.png');
+            background-color: #2c3e50;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-left: 0;
+            
+        }
+
+        .slide-3 .hero-content {
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 25px;
+            text-align: center;
+            align-items: center;
+        }
+
+        .slide-3 .hero-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 5.5rem;
+            line-height: 1;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+            margin-top: -200px;
+        }
+
+        .slide-3 .text-white { color: #ffffff; }
+        .slide-3 .text-yellow { color: #f1b92e; }
+
+        .slide-3 .hero-subtitle {
+            color: #ffffff;
+            font-size: 1.8rem;
+            line-height: 1.3;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+            margin-bottom: 10px;
+        }
+
+        /* ========== SLIDE 4 STYLES ========== */
+        .slide-4 {
+            background: linear-gradient(to right, #001a38 30%, transparent 60%), url('img/fhero4.png');
+            background-color: #00152e;
+            background-size: cover;
+            background-position: center top;
+            padding: 60px 50px;
+        }
+
+        .slide-4 .hero-content {
+            max-width: 550px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .slide-4 .pre-title {
+            color: #ffcc00;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-style: italic;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        .slide-4 .pre-title .line {
+            flex: 0 0 40px;
+            height: 2px;
+            background-color: #ffffff;
+        }
+
+        .slide-4 .stars {
+            color: #ffcc00;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .slide-4 .main-title {
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-style: italic;
+            line-height: 0.85;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .slide-4 .main-title .text-white {
+            color: #ffffff;
+            font-size: 3.5rem;
+        }
+
+        .slide-4 .main-title .large {
+            font-size: 7.5rem;
+            display: inline-block;
+        }
+
+        .slide-4 .main-title .text-yellow {
+            color: #ffcc00;
+        }
+
+        .slide-4 .sub-title {
+            color: #ffffff;
+            font-family: 'Oswald', sans-serif;
+            font-style: italic;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .slide-4 .yellow-bars {
+            color: #ffcc00;
+            font-style: normal;
+        }
+
+        .slide-4 .description {
+            color: #b0c4de;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 480px;
+        }
+
+        /* ========== COMMON BUTTON STYLES ========== */
+        .shop-btn1 {
+            background-color: #FBBF24;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 45px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 6px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+            position: relative;
+            top: 48px; 
+
+        }
+
+        .shop-btn:hover {
+            background-color: #e5ab13;
+            transform: translateY(-2px);
+        }
+/*btn2*/
+.shop-btn2 {
+            background-color: #FBBF24;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 45px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 6px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+            position: relative;
+            top: -15px;
+
+        }
+
+        .shop-btn2:hover {
+            background-color: #e5ab13;
+            transform: translateY(-2px);
+        }
+
+
+/*btn2*/
+
+/*btn3*/
+
+.shop-btn3 {
+            background-color: #FBBF24;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 45px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 6px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+            position: relative;
+            right: -480px;
+            top: -30px-;
+
+        }
+
+        .shop-btn3:hover {
+            background-color: #e5ab13;
+            transform: translateY(-2px);
+        }
+/*btn3*/
+
+/*btn4*/
+
+.shop-btn4 {
+            background-color: #FBBF24;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 15px 45px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-radius: 6px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            display: inline-block;
+            /*position: relative;
+            top: 48px; */
+
+        }
+
+        .shop-btn4:hover {
+            background-color: #e5ab13;
+            transform: translateY(-2px);
+        }
+/*btn4*/
+        .slide-2 .shop-btn,
+        .slide-3 .shop-btn {
+            background-color: #d4a32a;
+            border-radius: 50px;
+            font-family: 'Open Sans', sans-serif;
+            padding: 15px 50px;
+        }
+
+        .slide-2 .shop-btn:hover,
+        .slide-3 .shop-btn:hover {
+            background-color: #f1b92e;
+        }
+
+        .slide-4 .shop-btn {
+            background-color: #ffcc00;
+            color: #00152e;
+            font-family: 'Montserrat', sans-serif;
+            padding: 15px 40px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+        }
+
+        .slide-4 .shop-btn:hover {
+            background-color: #e6b800;
+        }
+
+        /* ========== SLIDER CONTROLS ========== */
+        .slider-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .slider-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .slider-dot.active {
+            background-color: #FBBF24;
+            transform: scale(1.2);
+            border-color: #ffffff;
+        }
+
+        .slider-dot:hover {
+            background-color: #ffffff;
+        }
+
+        .slider-arrows {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .slider-arrow {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #011b3b;
+            transition: all 0.3s ease;
+            pointer-events: all;
+        }
+
+        .slider-arrow:hover {
+            background-color: #FBBF24;
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        /* ========== HAMBURGER MENU ========== */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px;
+            background: none;
+            border: none;
+            flex-shrink: 0;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: #ffffff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        /* ========== RESPONSIVE ========== */
+
+        /* Tablet: 769px – 1024px */
+        @media (max-width: 1024px) {
+            .top-bar {
+                padding: 12px 24px;
+                gap: 20px;
+            }
+
+            .search-container {
+                max-width: 480px;
+            }
+
+            .nav-links a {
+                font-size: 13px;
+                padding: 15px 9px;
+            }
+
+            .hero-slider {
+                height: 480px;
+            }
+
+            .slide-1 {
+                padding: 40px 40px;
+            }
+
+            .slide-1 .hero-title {
+                font-size: 4rem;
+            }
+
+            .slide-2 {
+                padding-left: 40px;
+            }
+
+            .slide-2 .hero-title,
+            .slide-3 .hero-title {
+                font-size: 4rem;
+            }
+
+            .slide-2 .hero-subtitle,
+            .slide-3 .hero-subtitle {
+                font-size: 1.4rem;
+            }
+
+            .slide-4 {
+                padding: 40px 30px;
+            }
+
+            .slide-4 .main-title .large {
+                font-size: 5.5rem;
+            }
+
+            .slide-4 .main-title .text-white {
+                font-size: 2.8rem;
+            }
+
+            .shop-btn1, .shop-btn2, .shop-btn3, .shop-btn4 {
+                font-size: 1.2rem;
+                padding: 12px 32px;
+            }
+
+            .shop-btn3 {
+                right: -300px;
+            }
+        }
+
+        /* Mobile: up to 768px */
+        @media (max-width: 768px) {
+            /* Top bar */
+            .top-bar {
+                padding: 10px 16px;
+                height: auto;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .logo-container {
+                padding: 0;
+                flex: 1;
+            }
+
+            .logo {
+                height: 26px;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .search-container {
+                order: 3;
+                max-width: 100%;
+                width: 100%;
+                margin-top: 4px;
+            }
+
+            .actions-container {
+                gap: 16px;
+            }
+
+            /* Nav */
+            .navbar {
+                padding: 0;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background-color: #011b3b;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links > li {
+                width: 100%;
+                border-top: 1px solid #1a3350;
+            }
+
+            .nav-links a {
+                padding: 14px 20px;
+                font-size: 14px;
+            }
+
+            .nav-links > li.active > a {
+                border-bottom: none;
+                border-left: 3px solid #ffffff;
+                padding-bottom: 14px;
+            }
+
+            .dropdown:hover .dropbtn {
+                border-bottom: none;
+            }
+
+            .dropdown-content {
+                position: static;
+                display: none;
+                box-shadow: none;
+                background-color: #021428;
+                max-height: none;
+            }
+
+            .dropdown.open .dropdown-content {
+                display: block;
+            }
+
+            .dropdown-content a {
+                padding: 12px 36px;
+            }
+
+            /* Hero slider */
+            .hero-slider {
+                height: auto;
+                min-height: 340px;
+            }
+
+            .slide {
+                min-height: 340px;
+            }
+
+            .slide-1 {
+                padding: 28px 18px;
+                flex-direction: column;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .slide-1 .hero-title {
+                font-size: 2.2rem;
+                margin-bottom: 16px;
+            }
+
+            .slide-1 .badges-container {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .slide-1 .badge {
+                width: 85px;
+                height: 85px;
+                font-size: 0.65rem;
+            }
+
+            .slide-1 .action-right {
+                align-items: flex-start;
+            }
+
+            .slide-2 {
+                padding: 28px 18px;
+            }
+
+            .slide-2 .hero-title,
+            .slide-3 .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .slide-2 .hero-subtitle,
+            .slide-3 .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .slide-3 .hero-title {
+                margin-top: 0;
+            }
+
+            .slide-4 {
+                padding: 28px 18px;
+                background: linear-gradient(to bottom, #001a38 40%, rgba(0,21,46,0.85) 100%), url('img/fhero4.png');
+                background-size: cover;
+                background-position: center top;
+            }
+
+            .slide-4 .main-title .large {
+                font-size: 3.2rem;
+            }
+
+            .slide-4 .main-title .text-white {
+                font-size: 1.8rem;
+            }
+
+            .slide-4 .sub-title {
+                font-size: 1.2rem;
+            }
+
+            .slide-4 .description {
+                font-size: 0.85rem;
+            }
+
+            .shop-btn1, .shop-btn2, .shop-btn3, .shop-btn4 {
+                font-size: 1rem;
+                padding: 11px 26px;
+            }
+
+            .shop-btn1 {
+                top: 0;
+            }
+
+            .shop-btn2 {
+                top: 0;
+            }
+
+            .shop-btn3 {
+                right: 0;
+                top: 0;
+            }
+
+            /* Slider controls */
+            .slider-arrow {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .slider-controls {
+                bottom: 14px;
+                gap: 10px;
+            }
+
+            .slider-dot {
+                width: 11px;
+                height: 11px;
+            }
+
+            /* Features banner */
+            .features-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 16px 20px;
+                gap: 14px;
+            }
+        }
+
+        /* Small mobile: up to 480px */
+        @media (max-width: 480px) {
+            .slide-1 .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .slide-2 .hero-title,
+            .slide-3 .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .slide-2 .hero-subtitle,
+            .slide-3 .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .slide-4 .main-title .large {
+                font-size: 2.6rem;
+            }
+
+            .slide-4 .main-title .text-white {
+                font-size: 1.5rem;
+            }
+
+            .actions-container {
+                gap: 12px;
+            }
+
+            .icon {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+        <header class="site-header">
+                <div class="top-bar">
+        <div class="logo-container">
+            <img src="img/logo.png" alt="Blues Gear" class="logo">
+        </div>
+
+        <div class="search-container">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="search-input" placeholder="Search for items...">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+        </div>
+
+        <div class="actions-container">
+            <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="#" class="action-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+            <a href="#" class="action-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+            </a>
+        </div>
+    </div>   
+
+ 
+
+    <!-- NAVIGATION -->
+    <div class="main-header">
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li class="active"><a href="#">HOME</a></li>
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">SHIRTS <span class="chevron"></span></a>
+                    <div class="dropdown-content">
+                        <a href="#">T-SHIRTS</a>
+                        <a href="#">LONG SLEEVE T-SHIRTS</a>
+                        <a href="#">PERFORMANCE SHIRTS</a>
+                        <a href="#">HOODED PERFORMANCE SHIRTS</a>
+                        <a href="#">POLOS</a>
+                        <a href="#">WOMEN</a>
+                        <a href="#">YOUTH</a>
+                    </div>
+                </li>
+                <li><a href="#">OUTERWEAR</a></li>
+                <li><a href="#">HEADWEAR</a></li>
+                <li><a href="#">DRINKWARE</a></li>
+                <li><a href="#">TOYS</a></li>
+                <li><a href="#">STICKERS</a></li>
+                <li><a href="#">FLAGS</a></li>
+                <li><a href="#">TOWELS</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    </header>
+
+  <!-- Nav end -->
+  <div class="features-banner">
+  
+  <div class="feature-item">
+    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="1" y="3" width="15" height="13"></rect>
+      <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+      <circle cx="5.5" cy="18.5" r="2.5"></circle>
+      <circle cx="18.5" cy="18.5" r="2.5"></circle>
+    </svg>
+    <div class="feature-text">
+      <span class="feature-title">Free domestic shipping</span>
+      <span class="feature-subtitle">On all orders above $75</span>
+    </div>
+  </div>
+
+  <div class="feature-item">
+    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      <circle cx="8" cy="12" r="1"></circle>
+      <circle cx="12" cy="12" r="1"></circle>
+      <circle cx="16" cy="12" r="1"></circle>
+    </svg>
+    <div class="feature-text">
+      <span class="feature-title">24/7 customer support</span>
+    </div>
+  </div>
+
+  <div class="feature-item">
+    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 14 4 9 9 4"></polyline>
+      <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v.5a5.5 5.5 0 0 1-5.5 5.5H11"></path>
+    </svg>
+    <div class="feature-text">
+      <span class="feature-title">Hassle-free returns</span>
+    </div>
+  </div>
+
+</div>
+
+    <!-- HERO SLIDER -->
+    <section class="hero-slider">
+        <div class="slider-wrapper" id="sliderWrapper">
+            
+            <!-- SLIDE 1 -->
+            <div class="slide slide-1">
+                <div class="content-left">
+                    <h1 class="hero-title">
+                        <span class="text-white">THE OFFICIAL</span><br>
+                        <span class="text-yellow">BLUE ANGELS</span><br>
+                        <span class="text-yellow">T-SHIRTS</span><br>
+                        <span class="text-yellow">COLLECTION</span>
+                    </h1>
+                    <div class="badges-container">
+                        <div class="badge">
+                            <p>Premium<br>Quality<br>100%<br>Cotton</p>
+                        </div>
+                        <div class="badge">
+                            <p>Official<br>Licensed<br>Merchandise</p>
+                        </div>
+                        <div class="badge">
+                            <p>Designed<br>for Fans<br>Made for<br>Legends</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-right">
+                    <a href="#" class="shop-btn1">SHOP NOW</a>
+                </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="slide slide-2">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="text-white">SHOW YOUR</span><br>
+                        <span class="text-yellow">AVIATION PRIDE</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        High quality waterproof stickers<br>
+                        perfect for any surface.
+                    </p>
+                    <a href="#" class="shop-btn2">SHOP NOW</a>
+                    
+                </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="slide slide-3">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="text-white">PREMIUM</span><br>
+                        <span class="text-yellow">FLIGHT GEAR</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Professional quality apparel<br>
+                        for aviation enthusiasts.
+                    </p>
+                    <a href="#" class="shop-btn3">SHOP NOW</a>
+                   
+                </div>
+            </div>
+
+            <!-- SLIDE 4 -->
+            <div class="slide slide-4">
+                <div class="hero-content">
+                    <div class="pre-title">
+                        <span class="line"></span> NEW ARRIVAL <span class="line"></span>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                    <h1 class="main-title">
+                        <span class="text-white">THE OFFICIAL</span><br>
+                        <span class="text-yellow large">BLUE</span><br>
+                        <span class="text-white large">ANGELS</span>
+                    </h1>
+                    <h2 class="sub-title">
+                        <span class="yellow-bars">≡</span> T-SHIRTS COLLECTION <span class="yellow-bars">≡</span>
+                    </h2>
+                    <p class="description">
+                        Celebrate the legacy of the U.S. Navy Blue Angels with officially inspired apparel designed for aviation enthusiasts.
+                    <a href="#" class="shop-btn4">SHOP NOW</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SLIDER CONTROLS -->
+        <div class="slider-arrows">
+            <button class="slider-arrow" id="prevBtn">&#10094;</button>
+            <button class="slider-arrow" id="nextBtn">&#10095;</button>
+        </div>
+
+        <div class="slider-controls" id="sliderControls">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+            <div class="slider-dot" data-slide="3"></div>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT FOR SLIDER -->
+    <script>
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dots = document.querySelectorAll('.slider-dot');
+        
+        let currentSlide = 0;
+        const totalSlides = 4;
+        let autoPlayInterval;
+
+        function updateSlider() {
+            sliderWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(nextSlide, 5000);
+        }
+
+        function stopAutoPlay() {
+            clearInterval(autoPlayInterval);
+        }
+
+        // Event Listeners
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            stopAutoPlay();
+            startAutoPlay();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            stopAutoPlay();
+            startAutoPlay();
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const slideIndex = parseInt(dot.getAttribute('data-slide'));
+                goToSlide(slideIndex);
+                stopAutoPlay();
+                startAutoPlay();
+            });
+        });
+
+        // Pause on hover
+        const heroSlider = document.querySelector('.hero-slider');
+        heroSlider.addEventListener('mouseenter', stopAutoPlay);
+        heroSlider.addEventListener('mouseleave', startAutoPlay);
+
+        // Initialize
+        updateSlider();
+        startAutoPlay();
+
+        // Mobile hamburger menu
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinksEl = document.querySelector('.nav-links');
+        if (hamburgerBtn) {
+            hamburgerBtn.addEventListener('click', () => {
+                hamburgerBtn.classList.toggle('open');
+                navLinksEl.classList.toggle('open');
+            });
+        }
+
+        // Mobile dropdown toggles
+        document.querySelectorAll('.dropdown > a').forEach(function(btn) {
+            btn.addEventListener('click', function(e) {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    this.parentElement.classList.toggle('open');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
